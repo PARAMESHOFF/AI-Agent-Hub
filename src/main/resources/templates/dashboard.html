@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Agent Hub - Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <div class="chat-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <h2>AI Agent Hub</h2>
+
+            <a href="/dashboard">Dashboard</a>
+            <a href="/chat?agent=hr">HR Assistant</a>
+            <a href="/chat?agent=document">Document Q&A</a>
+            <a href="/chat?agent=content">Content Generator</a>
+
+        </aside>
+
+        <!-- Dashboard Content -->
+        <main class="chat-main">
+
+            <header class="chat-header">
+
+                <h2>Dashboard</h2>
+
+                <!-- Logout Button -->
+                <form th:action="@{/logout}" method="post">
+                    <button type="submit" class="logout-btn">
+                        Logout
+                    </button>
+                </form>
+
+            </header>
+
+            <div class="chat-box">
+
+                <h1>Welcome to AI Agent Hub!</h1>
+                <p>Select an AI assistant to get started.</p>
+
+                <br>
+
+                <!-- HR Assistant -->
+                <div class="agent-card">
+                    <h2>HR Assistant</h2>
+                    <p>Get help with HR-related questions.</p>
+                    <a href="/chat?agent=hr">Open Assistant →</a>
+                </div>
+
+                <!-- Document Q&A Assistant -->
+                <div class="agent-card">
+                    <h2>Document Q&A Assistant</h2>
+                    <p>Upload documents and ask questions about them.</p>
+                    <a href="/chat?agent=document">Open Assistant →</a>
+                </div>
+
+                <!-- Content Generator -->
+                <div class="agent-card">
+                    <h2>Content Generator</h2>
+                    <p>Generate content using AI.</p>
+                    <a href="/chat?agent=content">Open Assistant →</a>
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

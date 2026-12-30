@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Agent Hub - Chat</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+
+    <meta name="_csrf" th:content="${_csrf.token}">
+    <meta name="_csrf_header" th:content="${_csrf.headerName}">
+</head>
+
+<body>
+
+    <div class="chat-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <h2>AI Agent Hub</h2>
+
+            <a href="/dashboard">Dashboard</a>
+            <a href="/chat?agent=hr">HR Assistant</a>
+            <a href="/chat?agent=document">Document Q&A</a>
+            <a href="/chat?agent=content">Content Generator</a>
+
+        </aside>
+
+        <!-- Main Chat -->
+        <main class="chat-main">
+
+           
+<header class="chat-header">
+    <button type="button" id="menuToggle" aria-label="Open navigation">
+        ☰
+    </button>
+
+    <h2 id="agentTitle">AI Assistant</h2>
+
+    <button type="button" id="clearChatButton">Clear Chat</button>
+</header>
+
+
+            <div class="chat-box" id="chatBox">
+
+                <p class="message">
+                    Welcome! How can I help you today?
+                </p>
+
+            </div>
+
+            <div class="chat-input-area">
+
+    <!-- Document upload controls -->
+    <div id="documentUploadArea" style="display: none;">
+
+        <input
+            type="file"
+            id="documentFile"
+            accept=".pdf"
+            hidden
+        >
+
+        <button type="button" id="uploadButton">
+            Upload PDF
+        </button>
+
+        <span id="selectedFileName">
+            No document selected
+        </span>
+
+    </div>
+
+    <!-- Chat form -->
+    <form id="chatForm" class="chat-form">
+
+        <input
+            type="text"
+            id="userMessage"
+            placeholder="Type your message..."
+            required
+        >
+
+        <button type="submit">Send</button>
+
+    </form>
+
+</div>
+
+        </main>
+
+    </div>
+
+    <!-- Load Markdown library first -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <!-- Load our JavaScript once, after HTML -->
+    <script src="/js/chat.js"></script>
+
+</body>
+</html>
