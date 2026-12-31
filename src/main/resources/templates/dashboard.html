@@ -1,79 +1,203 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Agent Hub - Dashboard</title>
+    <title>AI Agent Hub | Dashboard</title>
     <link rel="stylesheet" href="/css/style.css">
 </head>
 
-<body>
+<body class="dashboard-page">
 
-    <div class="chat-container">
+    <div class="dashboard-layout">
 
         <!-- Sidebar -->
-        <aside class="sidebar">
+        <aside class="dashboard-sidebar" id="dashboardSidebar">
 
-            <h2>AI Agent Hub</h2>
+            <div class="dashboard-brand">
+                <div class="dashboard-logo">AI</div>
+                <h2>Agent Hub</h2>
+            </div>
 
-            <a href="/dashboard">Dashboard</a>
-            <a href="/chat?agent=hr">HR Assistant</a>
-            <a href="/chat?agent=document">Document Q&A</a>
-            <a href="/chat?agent=content">Content Generator</a>
+            <p class="sidebar-label">WORKSPACE</p>
+
+            <nav class="dashboard-nav">
+                <a href="/dashboard" class="active">
+                    <span>▦</span> Dashboard
+                </a>
+
+                <a href="/chat?agent=hr">
+                    <span>♙</span> HR Assistant
+                </a>
+
+                <a href="/chat?agent=document">
+                    <span>▤</span> Document Q&A
+                </a>
+
+                <a href="/chat?agent=content">
+                    <span>✎</span> Content Generator
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-status">
+                    <span class="status-dot"></span>
+                    AI Workspace Active
+                </div>
+
+                <form th:action="@{/logout}" method="post">
+                    <button type="submit" class="dashboard-logout">
+                        <span>↪</span> Sign Out
+                    </button>
+                </form>
+            </div>
 
         </aside>
 
-        <!-- Dashboard Content -->
-        <main class="chat-main">
+        <!-- Main Content -->
+        <main class="dashboard-main">
 
-            <header class="chat-header">
+            <header class="dashboard-header">
+            <button class="dashboard-menu-toggle" id="dashboardMenuToggle">
+    ☰
+</button>
+                <div>
+                    <p class="header-subtitle">YOUR WORKSPACE</p>
+                    <h2>Dashboard</h2>
+                </div>
 
-                <h2>Dashboard</h2>
-
-                <!-- Logout Button -->
-                <form th:action="@{/logout}" method="post">
-                    <button type="submit" class="logout-btn">
-                        Logout
-                    </button>
-                </form>
-
+                <div class="header-status">
+                    <span class="status-dot"></span>
+                    All systems ready
+                </div>
             </header>
 
-            <div class="chat-box">
+            <section class="dashboard-content">
 
-                <h1>Welcome to AI Agent Hub!</h1>
-                <p>Select an AI assistant to get started.</p>
+                <!-- Welcome Banner -->
+                <div class="welcome-banner">
+                    <div class="welcome-content">
+                        <span class="welcome-tag">YOUR AI WORKSPACE</span>
 
-                <br>
+                        <h1>Welcome to AI Agent Hub!</h1>
 
-                <!-- HR Assistant -->
-                <div class="agent-card">
-                    <h2>HR Assistant</h2>
-                    <p>Get help with HR-related questions.</p>
-                    <a href="/chat?agent=hr">Open Assistant →</a>
+                        <p>
+                            Your intelligent assistants are ready.
+                            Choose an agent and get started.
+                        </p>
+                    </div>
+
+                    <div class="welcome-decoration">
+                        <div class="welcome-circle">✦</div>
+                    </div>
                 </div>
 
-                <!-- Document Q&A Assistant -->
-                <div class="agent-card">
-                    <h2>Document Q&A Assistant</h2>
-                    <p>Upload documents and ask questions about them.</p>
-                    <a href="/chat?agent=document">Open Assistant →</a>
+                <!-- Section Heading -->
+                <div class="agent-section-heading">
+                    <div>
+                        <h2>Your AI Assistants</h2>
+                        <p>Choose the assistant that fits your task.</p>
+                    </div>
+
+                    <span class="agent-count">03 AGENTS</span>
                 </div>
 
-                <!-- Content Generator -->
-                <div class="agent-card">
-                    <h2>Content Generator</h2>
-                    <p>Generate content using AI.</p>
-                    <a href="/chat?agent=content">Open Assistant →</a>
+                <!-- Agent Cards -->
+                <div class="dashboard-agent-grid">
+
+                    <!-- HR Assistant -->
+                    <article class="dashboard-agent-card hr-card">
+
+                        <div class="agent-card-top">
+                            <div class="agent-icon hr-icon">♙</div>
+                            <span class="agent-available">
+                                <span class="status-dot"></span>
+                                Available
+                            </span>
+                        </div>
+
+                        <h3>HR Assistant</h3>
+
+                        <p>
+                            Get assistance with employee queries,
+                            leave policies, attendance and onboarding.
+                        </p>
+
+                        <a href="/chat?agent=hr" class="agent-action">
+                            Open Assistant <span>→</span>
+                        </a>
+
+                    </article>
+
+                    <!-- Document Q&A -->
+                    <article class="dashboard-agent-card document-card">
+
+                        <div class="agent-card-top">
+                            <div class="agent-icon document-icon">▤</div>
+                            <span class="agent-available">
+                                <span class="status-dot"></span>
+                                Available
+                            </span>
+                        </div>
+
+                        <h3>Document Q&A</h3>
+
+                        <p>
+                            Upload PDF documents and ask questions
+                            to quickly find relevant information.
+                        </p>
+
+                        <a href="/chat?agent=document" class="agent-action">
+                            Open Assistant <span>→</span>
+                        </a>
+
+                    </article>
+
+                    <!-- Content Generator -->
+                    <article class="dashboard-agent-card content-card">
+
+                        <div class="agent-card-top">
+                            <div class="agent-icon content-icon">✎</div>
+                            <span class="agent-available">
+                                <span class="status-dot"></span>
+                                Available
+                            </span>
+                        </div>
+
+                        <h3>Content Generator</h3>
+
+                        <p>
+                            Create professional emails, social posts,
+                            articles and engaging marketing content.
+                        </p>
+
+                        <a href="/chat?agent=content" class="agent-action">
+                            Open Assistant <span>→</span>
+                        </a>
+
+                    </article>
+
                 </div>
 
-            </div>
+                <footer class="dashboard-footer">
+                    AI Agent Hub <span>•</span> Your intelligent workspace
+                </footer>
+
+            </section>
 
         </main>
 
     </div>
+    <script>
+    const menuToggle = document.getElementById("dashboardMenuToggle");
+    const sidebar = document.getElementById("dashboardSidebar");
+
+    menuToggle.addEventListener("click", function () {
+        sidebar.classList.toggle("active");
+    });
+</script>
 
 </body>
 </html>

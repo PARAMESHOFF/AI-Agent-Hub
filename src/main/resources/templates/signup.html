@@ -1,59 +1,101 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Agent Hub - Sign Up</title>
+    <title>AI Agent Hub | Sign Up</title>
     <link rel="stylesheet" href="/css/style.css">
 </head>
-<body>
 
-    <div class="login-container">
+<body class="login-page">
 
-        <h1>AI Agent Hub</h1>
-        <p>Create your account</p>
+    <main class="login-wrapper">
 
-        
-<form th:action="@{/signup}" method="post">
+        <section class="login-card signup-card">
 
-    <input
-        type="text"
-        name="name"
-        placeholder="Full Name"
-        required>
+            <div class="login-brand">
+                <div class="login-logo">AI</div>
+                <h1>AI Agent Hub</h1>
+                <p>Your intelligent workspace</p>
+            </div>
 
-    <input
-        type="email"
-        name="email"
-        placeholder="Email Address"
-        required>
+            <div class="login-heading">
+                <h2>Create your account</h2>
+                <p>Join AI Agent Hub and explore your AI workspace.</p>
+            </div>
 
-    <input
-        type="password"
-        id="password"
-        name="password"
-        placeholder="Password"
-        required>
+            <div class="login-alert error"
+                 th:if="${error}"
+                 th:text="${error}">
+            </div>
 
-    <input
-        type="password"
-        id="confirmPassword"
-        placeholder="Confirm Password"
-        required>
+            <form th:action="@{/signup}" method="post">
 
-    <p th:if="${error}" th:text="${error}"></p>
+                <div class="login-field">
+                    <label for="name">Full Name</label>
+                    <input
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required>
+                </div>
 
-    <button type="submit">Create Account</button>
+                <div class="login-field">
+                    <label for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email address"
+                        autocomplete="email"
+                        required>
+                </div>
 
-</form>
+                <div class="login-field">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Create a password"
+                        autocomplete="new-password"
+                        required>
+                </div>
 
+                <div class="login-field">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Re-enter your password"
+                        autocomplete="new-password"
+                        required>
+                </div>
 
-        <p>Already have an account?
-            <a href="/">Login</a>
-        </p>
+                <button type="submit" class="login-submit">
+                    Create Account
+                    <span aria-hidden="true">→</span>
+                </button>
 
-    </div>
+            </form>
+
+            <div class="login-footer">
+                <p>Already have an account?
+                    <a href="/">Sign in</a>
+                </p>
+            </div>
+
+            <div class="login-bottom">
+                Secure access to your AI workspace
+            </div>
+
+        </section>
+
+    </main>
 
 </body>
 </html>

@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 
 <head>
     <meta charset="UTF-8">
@@ -14,91 +14,151 @@
     <meta name="_csrf_header" th:content="${_csrf.headerName}">
 </head>
 
-<body>
+<body class="chat-page">
 
     <div class="chat-container">
 
         <!-- Sidebar -->
-        <aside class="sidebar">
+        <aside class="sidebar" id="chatSidebar">
 
-            <h2>AI Agent Hub</h2>
+            <div class="sidebar-brand">
+                <div class="brand-logo">AI</div>
+                <h2>Agent Hub</h2>
+            </div>
 
-            <a href="/dashboard">Dashboard</a>
-            <a href="/chat?agent=hr">HR Assistant</a>
-            <a href="/chat?agent=document">Document Q&A</a>
-            <a href="/chat?agent=content">Content Generator</a>
+            <div class="sidebar-section-title">WORKSPACE</div>
+
+            <nav class="sidebar-navigation">
+
+                <a href="/dashboard">
+                    <span>▦</span>
+                    Dashboard
+                </a>
+
+                <a href="/chat?agent=hr">
+                    <span>♙</span>
+                    HR Assistant
+                </a>
+
+                <a href="/chat?agent=document">
+                    <span>▤</span>
+                    Document Q&A
+                </a>
+
+                <a href="/chat?agent=content">
+                    <span>✎</span>
+                    Content Generator
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-status">
+                    <span class="status-dot"></span>
+                    AI Workspace Active
+                </div>
+            </div>
 
         </aside>
 
-        <!-- Main Chat -->
+
+        <!-- Main Chat Area -->
         <main class="chat-main">
 
-           
-<header class="chat-header">
-    <button type="button" id="menuToggle" aria-label="Open navigation">
-        ☰
-    </button>
+            <!-- Chat Header -->
+            <header class="chat-header">
 
-    <h2 id="agentTitle">AI Assistant</h2>
+                <div class="chat-header-left">
 
-    <button type="button" id="clearChatButton">Clear Chat</button>
-</header>
+                    <button
+                        type="button"
+                        id="menuToggle"
+                        aria-label="Open navigation">
+                        ☰
+                    </button>
+
+                    <div class="chat-title-area">
+                        <span class="chat-header-label">AI WORKSPACE</span>
+                        <h2 id="agentTitle">AI Assistant</h2>
+                    </div>
+
+                </div>
+
+                <button
+                    type="button"
+                    id="clearChatButton">
+                    Clear Chat
+                </button>
+
+            </header>
 
 
-            <div class="chat-box" id="chatBox">
+            <!-- Messages Area -->
+            <section class="chat-box" id="chatBox">
 
-                <p class="message">
+                <div class="message">
                     Welcome! How can I help you today?
+                </div>
+
+            </section>
+
+
+            <!-- Chat Input Area -->
+            <footer class="chat-input-area">
+
+                <!-- PDF Upload Controls -->
+                <div id="documentUploadArea" style="display: none;">
+
+                    <input
+                        type="file"
+                        id="documentFile"
+                        accept=".pdf"
+                        hidden>
+
+                    <button
+                        type="button"
+                        id="uploadButton">
+                        Upload PDF
+                    </button>
+
+                    <span id="selectedFileName">
+                        No document selected
+                    </span>
+
+                </div>
+
+
+                <!-- Message Form -->
+                <form id="chatForm" class="chat-form">
+
+                    <input
+                        type="text"
+                        id="userMessage"
+                        placeholder="Type your message..."
+                        autocomplete="off"
+                        required>
+
+                    <button type="submit">
+                        Send
+                    </button>
+
+                </form>
+
+                <p class="chat-footer-note">
+                    AI Agent Hub · Your intelligent workspace
                 </p>
 
-            </div>
-
-            <div class="chat-input-area">
-
-    <!-- Document upload controls -->
-    <div id="documentUploadArea" style="display: none;">
-
-        <input
-            type="file"
-            id="documentFile"
-            accept=".pdf"
-            hidden
-        >
-
-        <button type="button" id="uploadButton">
-            Upload PDF
-        </button>
-
-        <span id="selectedFileName">
-            No document selected
-        </span>
-
-    </div>
-
-    <!-- Chat form -->
-    <form id="chatForm" class="chat-form">
-
-        <input
-            type="text"
-            id="userMessage"
-            placeholder="Type your message..."
-            required
-        >
-
-        <button type="submit">Send</button>
-
-    </form>
-
-</div>
+            </footer>
 
         </main>
 
     </div>
 
-    <!-- Load Markdown library first -->
+
+    <!-- Markdown Library -->
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
-    <!-- Load our JavaScript once, after HTML -->
+    <!-- Chat JavaScript -->
     <script src="/js/chat.js"></script>
 
 </body>
